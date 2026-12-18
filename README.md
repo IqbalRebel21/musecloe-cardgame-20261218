@@ -4,56 +4,60 @@
 
 # SIGILBOUND — Elemental Card Duels
 
-A complete, original roguelike card battler in a single HTML file. Pick one of
-**3 heroes**, fight up a ladder of **10 named duelists**, and draft your deck
-into something broken before the Sigil Sovereign ends your run. Your HP carries
-between duels, defeat ends the run, and every victory offers a card-or-relic
-draft plus a shop visit.
+A complete, original card-duelling roguelite in **one static HTML file**
+(`game/index.html`, ~81 KB, no network, no assets — all art is procedural
+SVG/CSS and all sound is WebAudio). Open it in a desktop browser and play.
 
-## Content (counted from the data tables in `game/index.html`)
+Climb a **10-duelist ladder**: summon elemental minions, chain **Resonance**
+combos by playing same-faction cards in a row, draft a card and shop after
+every victory, collect relics, and dethrone **AURELION, Champion of Sigils**.
 
-- **60 unique cards** — 12 Ember, 12 Tide, 12 Grove, 12 Storm, 12 Neutral;
-  minions and spells with readable cost, Attack/Health and effect text
-- **12 keywords** — Rush, Burn, Freeze, Taunt, Thorns, Pierce, Leech, Grow,
-  Rebirth, Combo, Draw, Shield
-- **10 opponents** with distinct decks, AI styles (aggro, control, burn, wall,
-  combo, boss), taunts and escalating HP (34 → 88)
-- **18 relics** that bend the rules (Phoenix Feather revival, Resonance draws,
-  hero Thorns, cheaper shop, first-minion Rush…)
-- **6 arenas**, each with its own palette, scenery and duel rule
-- **3 heroes** with passives and element hero powers; **6 shop items**
-- **Resonance combos**: play 2 cards of one element in a turn for a bonus
-  (Ember burns, Tide draws + shields, Grove heals + grows, Storm refunds energy)
+## Content (counted from the data tables in the source)
+
+| Content | Count |
+| --- | --- |
+| Unique cards | **60** (12 each: Ember, Tide, Grove, Storm, Neutral; 9 spells, 5 legendaries) |
+| Keywords | **12** — Rush, Taunt, Shield, Lifesteal, Venom, Thorns, Frenzy, Pierce, Ward, Resonance, Battlecry, Deathrattle |
+| Duelists (ladder) | **10**, each with own portrait, quote, faction deck and AI aggression |
+| Relics | **18**, all with real implemented effects |
+| Arenas | **6**, each a layered scene with its own rule (e.g. "Healing is doubled") |
+| Heroes | **3**, each with a distinct deck, HP pool and hero power |
+
+Every card has distinct procedural art (20 silhouette templates × rotating
+accessories × faction palettes over a layered scene), and every hero/duelist
+has a distinct portrait (hair, accessory, skin, cloak, faction emblem).
 
 ## How to play
 
-Open `game/index.html` in desktop Chrome — fully offline, no network requests,
-no assets (all art is procedural SVG, all sound is WebAudio oscillators).
-
-- **Mouse**: click a card to play it, click a glowing minion then its target,
-  click the enemy portrait to strike the hero.
-- **Keyboard**: `1`–`7` play a card, `SPACE` end turn, `H` hero power,
-  `F` attack face, `←`/`→` select attacker, `Esc` cancel.
-- Energy refills and grows each turn; minions attack from the next turn
-  (Rush attacks immediately); Taunt minions must be attacked first.
-- Win a duel → **VICTORY** screen with a 3-card + relic draft and the Sigil
-  Shop. Lose → **DEFEAT** screen with run stats and one-click retry.
-  Beat all 10 duelists for the **SIGIL CHAMPION** ending.
+1. Pick a hero on the title screen, then **Begin the Climb**.
+2. Each turn your Energy refills and grows (1 → 10). Click a card in hand
+   (or press **1–7**) to summon a minion or cast a spell.
+3. Minions attack from the next turn unless they have **Rush**. Click a
+   green-outlined minion, then click an enemy minion or the enemy hero
+   (**F** = attack face). **Taunt** minions must be attacked first.
+4. Chain same-faction cards to build a **Resonance** chain — Resonance
+   minions enter with +2/+2 (or +3/+3 with the Resonance Bell relic).
+5. Hero power: **H** or the button. End turn: **SPACE**. Cancel: **Esc**.
+6. Win a duel → rest-heal, **draft 1 of 3 cards** into your deck, and spend
+   gold in the shop (heal / relic / +max HP forge). Lose → run summary and
+   retry. Beat all 10 duelists → Champion of Sigils screen.
+7. HP carries between duels, so trading efficiently matters; the enemy AI
+   plays its biggest affordable cards, uses its power, respects Taunt and
+   trades when it is profitable.
 
 ## Screenshots
 
-1. Title / hero select with the full 10-duelist ladder
-2. Mid-ladder battle vs Zara Stormveil — both hands, both boards, statuses,
-   Resonance, relics, duel log, HP/shield/energy
-3. VICTORY draft + shop + next-duelist preview
-4. DEFEAT screen with ladder progress and run statistics
+Deterministic states via `game/index.html?shot=title|battle|victory|defeat`:
 
-## Build / dossier
+- `screenshots/1-title.jpg` — title, hero select, content counts, legendary fan
+- `screenshots/2-battle.jpg` — duel 7 mid-game: 4v4 board, hand, HP totals
+  (38/60 vs 47/66), score/gold, relics with labels, duel log, Resonance chain
+- `screenshots/3-victory.jpg` — victory rewards, draft choice, shop
+- `screenshots/4-defeat.jpg` — defeat summary, relics carried, retry
 
-`main.ts` (Node 22+) copies `game/` and `screenshots/` to the output directory
-(`MAKEFUN_OUTPUT_DIR`, default `/output`) and writes `dossier.json` via the
-vendored `buildDossier` helper under the bounty caps.
+## Tech notes
 
-## License
-
-MIT — see `LICENSE`.
+- Single file, offline, keyboard + mouse, 1280×720 stage that scales to fit.
+- Verified headlessly: JS syntax, data-table counts, and full-ladder
+  simulations for all 3 heroes across multiple seeds (balance tuned so a
+  simple aggro bot usually falls mid-ladder and only sometimes champions).
